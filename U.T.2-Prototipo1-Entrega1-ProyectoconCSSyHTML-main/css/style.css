@@ -325,7 +325,6 @@ ul {
     opacity: 0.8;
 }
 
-/* Footer (mobile first) */
 .site-footer {
     display: flex;
     flex-direction: column;
