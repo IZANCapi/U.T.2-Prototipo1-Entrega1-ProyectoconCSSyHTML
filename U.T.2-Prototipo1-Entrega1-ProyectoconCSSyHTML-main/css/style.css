@@ -415,15 +415,15 @@ ul {
 }
 
 .parallax-stage-one {
-    background-image: linear-gradient(rgba(20, 48, 43, 0.72), rgba(27, 27, 31, 0.82)), url("../images/gallery-01.png");
+    background-image: linear-gradient(rgba(20, 48, 43, 0.72), rgba(27, 27, 31, 0.82)), url("../images/gallery-05.png");
 }
 
 .parallax-stage-two {
-    background-image: linear-gradient(rgba(61, 111, 182, 0.65), rgba(20, 48, 43, 0.85)), url("../images/gallery-04.png");
+    background-image: linear-gradient(rgba(61, 111, 182, 0.65), rgba(20, 48, 43, 0.85)), url("../images/gallery-08.png");
 }
 
 .parallax-stage-three {
-    background-image: linear-gradient(rgba(217, 69, 59, 0.68), rgba(27, 27, 31, 0.88)), url("../images/gallery-08.png");
+    background-image: linear-gradient(rgba(217, 69, 59, 0.68), rgba(27, 27, 31, 0.88)), url("../images/gallery-02.png");
 }
 
 .parallax-overlay {
