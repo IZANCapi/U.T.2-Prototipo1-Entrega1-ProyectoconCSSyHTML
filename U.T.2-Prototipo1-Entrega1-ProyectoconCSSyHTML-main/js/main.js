@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupResponsiveParallax();
 });
 
-/* Mobile hamburger menu toggle */
+/*Mobile hamburger menu toggle*/
 function setupMobileMenu() {
     const openButton = document.getElementById("open-menu-button");
     const closeButton = document.getElementById("close-menu-button");

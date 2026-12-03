@@ -1,209 +1,358 @@
-    <!-- INICIO SECCIÓN EJERCICIO 1 -->
-    <section class="ex-festival">
-        <h2 class="ex-titulo">Gran Festival</h2>
+# Referencia Rápida JavaScript (ES6+)
 
-        <div class="ex-festival-grid">
-            <article class="ex-caja ex-caja-azul ex-escenario-1">
-                <h3>Escenario principal</h3>
-                <ul>
-                    <li>Grupo Aurora</li>
-                    <li>Los Viajeros</li>
-                    <li>Electric Sound</li>
-                    <li>Luna Roja</li>
-                </ul>
-            </article>
+Índice para búsqueda rápida en el editor (`Ctrl + Shift + F`):
 
-            <article class="ex-caja ex-caja-azul ex-escenario-2">
-                <h3>Escenario secundario</h3>
-                <ol>
-                    <li>DJ Norte</li>
-                    <li>Banda Horizonte</li>
-                    <li>Sonido Azul</li>
-                    <li>DJ Eclipse</li>
-                </ol>
-            </article>
+| Archivo | Contenido |
+| :--- | :--- |
+| `01-arrays-objetos.js` | `map`, `filter`, `reduce`, `find`, `sort`, eliminar duplicados (`Set`), desestructuración y `Object.entries`. |
+| `02-dom-eventos.js` | Selectores, creación de nodos, `insertAdjacentHTML`, delegación de eventos (`closest`), `classList` y `dataset`. |
+| `03-asincronia-fetch.js` | `async/await`, `try/catch`, peticiones `GET`, `POST`, `PUT`, `DELETE` con `fetch` y `Promise.all`. |
+| `04-formularios-storage.js` | Captura de formularios (`FormData`), validaciones y helpers de `localStorage` con JSON. |
+| `05-utilidades-regex.js` | Expresiones regulares (email, teléfono, contraseña), formato de fechas y temporizadores. |
+| `mockData.js` | Arrays de prueba listos para testear funciones en consola o Node. |
 
-            <aside class="ex-caja ex-caja-naranja ex-info">
-                <h3>Información del festival</h3>
-                <p><strong>Lugar:</strong> Parque Central</p>
-                <p><strong>Fechas:</strong> 15 y 16 de junio</p>
-                <p><strong>Horario:</strong> 17:00 a 02:00</p>
-                <p><strong>Entrada general:</strong> 25 €</p>
-            </aside>
-        </div>
-    </section>
-    <!-- FIN SECCIÓN EJERCICIO 1 -->
+----------------------------------01-arrays-objetos.js------------------------------------
 
-    <!-- INICIO SECCIÓN EJERCICIO 2 -->
-    <section class="ex-galeria">
-        <h2 class="ex-titulo">Galería del festival</h2>
+// ==========================================
+// 1. MÉTODOS DE ARRAYS ESENCIALES
+// ==========================================
 
-        <div class="ex-galeria-grid">
-            <figure class="ex-img-izq">
-                <img src="img/concierto.png" alt="Escenario del festival">
-            </figure>
+// Filtrar elementos (devuelve un nuevo array)
+const activos = items.filter((item) => item.activo && item.precio > 20);
 
-            <figure class="ex-img-der">
-                <img src="img/dj.png" alt="DJ en cabina">
-            </figure>
+// Transformar elementos (devuelve un nuevo array del mismo tamaño)
+const nombres = items.map((item) => ({
+  id: item.id,
+  titulo: item.nombre.toUpperCase(),
+}));
 
-            <article class="ex-caja ex-caja-lila ex-zona-1">
-                <h3>Zona de conciertos</h3>
-                <p>Actuaciones en directo durante todo el festival.</p>
-            </article>
+// Buscar el PRIMER elemento que cumpla la condición (o undefined)
+const encontrado = items.find((item) => item.id === 3);
 
-            <article class="ex-caja ex-caja-lila ex-zona-2">
-                <h3>Zona de descanso</h3>
-                <p>Espacios para relajarse y disfrutar.</p>
-            </article>
-        </div>
-    </section>
-    <!-- FIN SECCIÓN EJERCICIO 2 -->
+// Comprobar condiciones booleanas
+const hayAgotados = items.some((item) => item.stock === 0); // Al menos uno
+const todosDisponibles = items.every((item) => item.stock > 0); // Todos
 
-    
-.ex-festival, .ex-galeria,
-.ex-festival *, .ex-galeria * {
-    box-sizing: border-box;
+// ==========================================
+// 2. REDUCE (Sumar, contar, agrupar)
+// ==========================================
+
+// Sumar una propiedad numérica
+const totalPrecio = items.reduce((acc, item) => acc + item.precio, 0);
+
+// Contar ocurrencias por categoría -> { Electronica: 2, Hogar: 1 }
+const conteoPorCategoria = items.reduce((acc, item) => {
+  acc[item.categoria] = (acc[item.categoria] || 0) + 1;
+  return acc;
+}, {});
+
+// Agrupar objetos por propiedad -> { Electronica: [...], Hogar: [...] }
+const agrupados = items.reduce((acc, item) => {
+  const clave = item.categoria;
+  if (!acc[clave]) acc[clave] = [];
+  acc[clave].push(item);
+  return acc;
+}, {});
+
+// ==========================================
+// 3. ORDENACIÓN (Sin mutar el original con [...arr])
+// ==========================================
+
+// Números (menor a mayor)
+const porPrecioAsc = [...items].sort((a, b) => a.precio - b.precio);
+
+// Números (mayor a menor)
+const porPrecioDesc = [...items].sort((a, b) => b.precio - a.precio);
+
+// Textos alfabéticamente (respeta tildes y ñ)
+const porNombre = [...items].sort((a, b) =>
+  a.nombre.localeCompare(b.nombre, 'es')
+);
+
+// ==========================================
+// 4. DUPLICADOS Y OBJETOS
+// ==========================================
+
+// Eliminar duplicados de un array primitivo
+const unicos = [...new Set([1, 2, 2, 3, 3, 4])];
+
+// Eliminar duplicados de objetos por ID
+const unicosPorId = Array.from(
+  new Map(items.map((item) => [item.id, item])).values()
+);
+
+// Desestructuración con alias y valor por defecto
+const { nombre: tituloProducto, descuento = 0 } = encontrado || {};
+
+// Clonar y actualizar objeto inmutablemente
+const actualizado = { ...encontrado, precio: 99.99 };
+
+// Iterar sobre claves y valores de un objeto
+Object.entries(conteoPorCategoria).forEach(([clave, valor]) => {
+  console.log(`${clave}: ${valor}`);
+});
+
+--------------------------------------02-dom-eventos.js----------------------------------------
+
+// ==========================================
+// 1. SELECCIÓN DE ELEMENTOS
+// ==========================================
+const contenedor = document.querySelector('#contenedor');
+const tarjetas = [...document.querySelectorAll('.tarjeta')]; // Convertido a Array real
+
+// ==========================================
+// 2. CREACIÓN E INSERCIÓN EN EL DOM
+// ==========================================
+
+// Opción A: Creación programática (segura contra XSS y buena para añadir eventos directos)
+function crearTarjeta(producto) {
+  const article = document.createElement('article');
+  article.classList.add('tarjeta');
+  article.dataset.id = producto.id; // Añade atributo data-id="..."
+
+  const h3 = document.createElement('h3');
+  h3.textContent = producto.nombre;
+
+  const btn = document.createElement('button');
+  btn.textContent = 'Eliminar';
+  btn.classList.add('btn-eliminar');
+
+  article.append(h3, btn);
+  return article;
 }
 
-/* Márgenes exteriores de 2rem a ambos lados exigidos en el enunciado */
-.ex-festival,
-.ex-galeria {
-    margin: 2rem;
-    font-family: 'Times New Roman', Times, serif; /* Fuente base de las capturas */
+// Renderizar lista eficiente con DocumentFragment
+function renderizarLista(lista) {
+  contenedor.innerHTML = ''; // Limpiar contenedor
+  const fragment = document.createDocumentFragment();
+  lista.forEach((item) => fragment.appendChild(crearTarjeta(item)));
+  contenedor.appendChild(fragment);
 }
 
-.ex-titulo {
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    color: #000;
+// Opción B: Plantilla HTML rápida
+function insertarHTML(producto) {
+  const html = `
+    <div class="item" data-id="${producto.id}">
+      <span>${producto.nombre}</span>
+      <button class="btn-borrar">X</button>
+    </div>
+  `;
+  contenedor.insertAdjacentHTML('beforeend', html);
 }
 
-/* Estilos comunes de las cajas */
-.ex-caja {
-    padding: 1.5rem;
-    color: #111;
-}
+// ==========================================
+// 3. DELEGACIÓN DE EVENTOS (Clave para elementos dinámicos)
+// ==========================================
+contenedor.addEventListener('click', (e) => {
+  // Detectar clic en botón eliminar (incluso si tiene iconos dentro)
+  const btnEliminar = e.target.closest('.btn-eliminar');
+  if (btnEliminar) {
+    const tarjeta = btnEliminar.closest('.tarjeta');
+    const id = Number(tarjeta.dataset.id);
+    tarjeta.remove();
+    console.log('Eliminado ID:', id);
+  }
 
-.ex-caja h3 {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-}
+  // Alternar clase activa al pulsar sobre la tarjeta
+  const tarjetaPulsada = e.target.closest('.tarjeta');
+  if (tarjetaPulsada && !btnEliminar) {
+    tarjetaPulsada.classList.toggle('seleccionada');
+  }
+});
 
-.ex-caja p {
-    margin: 0.6rem 0;
-    line-height: 1.4;
-}
+-----------------------------------03-asincronia-fetch.js-----------------------------------------
 
-.ex-caja ul,
-.ex-caja ol {
-    margin: 0;
-    padding-left: 1.5rem;
-    line-height: 1.4;
-}
+const API_URL = 'https://jsonplaceholder.typicode.com/posts';
 
-/* Colores exactos de las cajas */
-.ex-caja-azul {
-    background-color: #cde8f6;
-}
-
-.ex-caja-naranja {
-    background-color: #f3d5a5;
-}
-
-.ex-caja-lila {
-    background-color: #dcd5f2;
-}
-
-/* ---------------------------------------------------------
-   SECCIÓN 1: GRAN FESTIVAL (Mobile First -> Móvil por defecto)
-   --------------------------------------------------------- */
-.ex-festival-grid {
-    display: grid;
-    gap: 20px; /* Gap exacto pedido */
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "esc1"
-        "esc2"
-        "info";
-}
-
-.ex-escenario-1 { grid-area: esc1; }
-.ex-escenario-2 { grid-area: esc2; }
-.ex-info        { grid-area: info; }
-
-/* TABLET (ej. Surface Pro 10: 960px) */
-@media (min-width: 768px) {
-    .ex-festival-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-            "esc1 esc2"
-            "info info";
+// ==========================================
+// 1. PETICIÓN GET CON MANEJO DE ERRORES
+// ==========================================
+async function obtenerDatos(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Error HTTP: ${response.status}`);
     }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Fallo en la petición GET:', error.message);
+    return null;
+  }
 }
 
-/* ESCRITORIO (ej. Nest Hub Max: 1280px) */
-@media (min-width: 1024px) {
-    .ex-festival-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-            "esc1 info"
-            "esc2 info";
+// ==========================================
+// 2. PETICIÓN POST / PUT / DELETE GENÉRICA
+// ==========================================
+async function enviarDatos(url, metodo = 'POST', payload = null) {
+  try {
+    const opciones = {
+      method: metodo, // 'POST', 'PUT', 'PATCH', 'DELETE'
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    };
+
+    if (payload) {
+      opciones.body = JSON.stringify(payload);
     }
-}
 
-/* ---------------------------------------------------------
-   SECCIÓN 2: GALERÍA DEL FESTIVAL (Mobile First)
-   --------------------------------------------------------- */
-.ex-galeria-grid {
-    display: grid;
-    gap: 20px; /* Gap exacto pedido */
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "img1"
-        "img2"
-        "zona1"
-        "zona2";
-}
-
-.ex-img-izq { grid-area: img1; margin: 0; }
-.ex-img-der { grid-area: img2; margin: 0; }
-.ex-zona-1  { grid-area: zona1; }
-.ex-zona-2  { grid-area: zona2; }
-
-/* Ajuste para que las imágenes rellenen su hueco sin deformarse */
-.ex-galeria-grid img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-
-
-
-
-
-    .ex-galeria-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-            "img1 img2"
-            "img1 zona1"
-            "img1 zona2";
+    const response = await fetch(url, opciones);
+    if (!response.ok) {
+      throw new Error(`Error HTTP ${metodo}: ${response.status}`);
     }
+
+    // Algunas respuestas DELETE devuelven 204 sin cuerpo
+    if (response.status === 204) return true;
+    return await response.json();
+  } catch (error) {
+    console.error(`Fallo en ${metodo}:`, error.message);
+    return null;
+  }
 }
 
+// ==========================================
+// 3. PETICIONES EN PARALELO (Promise.all)
+// ==========================================
+async function cargarTodo() {
+  try {
+    const [usuarios, posts] = await Promise.all([
+      obtenerDatos('https://jsonplaceholder.typicode.com/users'),
+      obtenerDatos('https://jsonplaceholder.typicode.com/posts'),
+    ]);
+    console.log({ usuarios, posts });
+  } catch (error) {
+    console.error('Error cargando recursos:', error);
+  }
+}
 
+-------------------------------------------04-formularios-storage.js---------------------------------------------------
 
+// ==========================================
+// 1. CAPTURA Y VALIDACIÓN DE FORMULARIOS
+// ==========================================
+const formulario = document.querySelector('#mi-formulario');
 
+formulario?.addEventListener('submit', (e) => {
+  e.preventDefault(); // Evita recarga de página
 
+  // Extraer todos los campos con atributo "name" de golpe
+  const formData = new FormData(e.target);
+  const datos = Object.fromEntries(formData.entries());
 
-    .ex-galeria-grid {
-        /* 4 columnas: las 2 primeras para la foto grande, las otras 2 para DJ y cajas */
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-areas:
-            "img1 img1 img2 img2"
-            "img1 img1 zona1 zona2";
+  // Limpiar espacios en blanco
+  datos.nombre = datos.nombre?.trim();
+  datos.email = datos.email?.trim().toLowerCase();
+
+  // Validación básica
+  if (!datos.nombre || datos.nombre.length < 3) {
+    alert('El nombre debe tener al menos 3 caracteres.');
+    return;
+  }
+
+  console.log('Datos listos:', datos);
+  e.target.reset(); // Limpiar campos tras enviar
+});
+
+// ==========================================
+// 2. HELPERS PARA LOCALSTORAGE (Con JSON)
+// ==========================================
+const storage = {
+  guardar(clave, valor) {
+    localStorage.setItem(clave, JSON.stringify(valor));
+  },
+  obtener(clave, valorPorDefecto = []) {
+    const raw = localStorage.getItem(clave);
+    if (!raw) return valorPorDefecto;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return valorPorDefecto;
     }
+  },
+  eliminar(clave) {
+    localStorage.removeItem(clave);
+  },
+};
+
+// Ejemplo de uso:
+// const carrito = storage.obtener('carrito', []);
+// carrito.push({ id: 1, qty: 2 });
+// storage.guardar('carrito', carrito);
+
+------------------------------------------05-utilidades-regex.js----------------------------------------
+
+// ==========================================
+// 1. EXPRESIONES REGULARES COMUNES
+// ==========================================
+const REGEX = {
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  telefonoES: /^[6789]\d{8}$/, // 9 dígitos empezando por 6, 7, 8 o 9
+  dni: /^\d{8}[A-HJ-NP-TV-Z]$/i,
+  passwordFuerte: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/, // Mín. 8 chars, 1 letra, 1 número
+  soloNumeros: /^\d+$/,
+};
+
+// Validar: REGEX.email.test('test@dominio.com') -> true/false
+
+// ==========================================
+// 2. FECHAS Y TIEMPO
+// ==========================================
+
+// Formatear fecha actual a DD/MM/AAAA
+const fechaFormateada = new Intl.DateTimeFormat('es-ES', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+}).format(new Date());
+
+// Calcular diferencia en días entre dos fechas
+function diasEntre(fecha1, fecha2) {
+  const msPorDia = 1000 * 60 * 60 * 24;
+  const diff = Math.abs(new Date(fecha2) - new Date(fecha1));
+  return Math.floor(diff / msPorDia);
+}
+
+// ==========================================
+// 3. TEMPORIZADORES Y DEBOUNCE
+// ==========================================
+
+// Cuenta atrás con setInterval
+function iniciarCuentaAtras(segundos, alTerminar) {
+  let restante = segundos;
+  const intervalo = setInterval(() => {
+    console.log(`Quedan ${restante}s`);
+    restante--;
+    if (restante < 0) {
+      clearInterval(intervalo);
+      alTerminar?.();
+    }
+  }, 1000);
+  return intervalo; // Permite cancelarlo desde fuera con clearInterval(id)
+}
+
+// Debounce (útil para inputs de búsqueda en tiempo real)
+function debounce(fn, retraso = 300) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), retraso);
+  };
+}
+
+-------------------------------------------mockData.js--------------------------------------------
+
+// Datos de prueba listos para importar o copiar en consola
+export const productosMock = [
+  { id: 1, nombre: 'Teclado Mecánico', categoria: 'Periféricos', precio: 85.5, stock: 12, activo: true },
+  { id: 2, nombre: 'Ratón Inalámbrico', categoria: 'Periféricos', precio: 35.0, stock: 0, activo: true },
+  { id: 3, nombre: 'Monitor 27" 144Hz', categoria: 'Monitores', precio: 249.99, stock: 5, activo: true },
+  { id: 4, nombre: 'Cable HDMI 2.1', categoria: 'Cables', precio: 14.95, stock: 40, activo: false },
+  { id: 5, nombre: 'Alfombrilla XL', categoria: 'Periféricos', precio: 19.99, stock: 8, activo: true },
+];
+
+export const usuariosMock = [
+  { id: 101, nombre: 'Ana García', rol: 'admin', edad: 28, notas: [8, 9, 7.5] },
+  { id: 102, nombre: 'Luis Pérez', rol: 'user', edad: 22, notas: [5, 6, 4.5] },
+  { id: 103, nombre: 'Marta Ruiz', rol: 'user', edad: 31, notas: [9.5, 10, 9] },
+];
