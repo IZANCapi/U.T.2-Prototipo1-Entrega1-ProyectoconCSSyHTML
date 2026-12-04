@@ -356,3 +356,632 @@ export const usuariosMock = [
   { id: 102, nombre: 'Luis Pérez', rol: 'user', edad: 22, notas: [5, 6, 4.5] },
   { id: 103, nombre: 'Marta Ruiz', rol: 'user', edad: 31, notas: [9.5, 10, 9] },
 ];
+
+
+----------------------------------------supuesto examen----------------------------------------------
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen LND - Entrega 2</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Mi Proyecto LND</h1>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         EJERCICIO 1: Justo debajo del header
+         ========================================== -->
+    <section id="ejercicio-1" class="seccion-examen">
+      <h2>Ejercicio 1</h2>
+
+      <div class="contenedor-ej1">
+        <div id="circulo" class="circulo"></div>
+        <p id="mensaje-color" class="mensaje-color">Pulsa un botón para cambiar el color</p>
+
+        <div class="grupo-botones">
+          <button type="button" id="btn-verde" class="btn btn-verde">Verde</button>
+          <button type="button" id="btn-rojo" class="btn btn-rojo">Rojo</button>
+          <button type="button" id="btn-azul" class="btn btn-azul">Azul</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aquí iría el contenido previo de tu proyecto si lo hubiera -->
+
+    <!-- ==========================================
+         EJERCICIO 2: Justo antes del footer
+         ========================================== -->
+    <section id="ejercicio-2" class="seccion-examen">
+      <h2>Ejercicio 2</h2>
+      <div id="contenedor-frases" class="contenedor-frases">
+        <!-- Las tarjetas con frases y botones se generan dinámicamente desde JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Examen LND</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+-------------------------------------js--------------------------------------------------
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // LÓGICA EJERCICIO 1
+  // ==========================================
+  const circulo = document.getElementById("circulo");
+  const mensajeColor = document.getElementById("mensaje-color");
+  const btnVerde = document.getElementById("btn-verde");
+  const btnRojo = document.getElementById("btn-rojo");
+  const btnAzul = document.getElementById("btn-azul");
+
+  function cambiarColor(colorCss, nombreColor) {
+    circulo.style.backgroundColor = colorCss;
+    mensajeColor.textContent = `Has pulsado el botón ${nombreColor}`;
+  }
+
+  btnVerde.addEventListener("click", () => cambiarColor("#28a745", "verde"));
+  btnRojo.addEventListener("click", () => cambiarColor("#dc3545", "rojo"));
+  btnAzul.addEventListener("click", () => cambiarColor("#007bff", "azul"));
+
+  // ==========================================
+  // LÓGICA EJERCICIO 2
+  // ==========================================
+  const frasesJSON = [
+    { phrase: "La imaginación es más importante que el conocimiento.", likes: 3 },
+    { phrase: "El único modo de hacer un gran trabajo es amar lo que haces.", likes: 5 },
+    { phrase: "Pienso, luego existo.", likes: 1 },
+    { phrase: "No cuentes los días, haz que los días cuenten.", likes: 0 }
+  ];
+
+  const contenedorFrases = document.getElementById("contenedor-frases");
+
+  function renderizarFrases() {
+    contenedorFrases.innerHTML = "";
+
+    frasesJSON.forEach((item, index) => {
+      // Crear tarjeta redondeada
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta-frase";
+
+      // Texto de la frase
+      const texto = document.createElement("p");
+      texto.className = "texto-frase";
+      texto.textContent = item.phrase;
+
+      // Contenedor de botones y contador
+      const controles = document.createElement("div");
+      controles.className = "controles-likes";
+
+      // Botón (+)
+      const btnMas = document.createElement("button");
+      btnMas.type = "button";
+      btnMas.className = "btn-like btn-sumar";
+      btnMas.textContent = "+";
+
+      // Contador de likes
+      const spanLikes = document.createElement("span");
+      spanLikes.className = "contador-likes";
+      spanLikes.textContent = `Likes: ${item.likes}`;
+
+      // Botón (-)
+      const btnMenos = document.createElement("button");
+      btnMenos.type = "button";
+      btnMenos.className = "btn-like btn-restar";
+      btnMenos.textContent = "-";
+
+      // Evento al pulsar (+)
+      btnMas.addEventListener("click", () => {
+        console.log(`Se ha pulsado el botón + de la frase con el índice ${index}`);
+        frasesJSON[index].likes++;
+        spanLikes.textContent = `Likes: ${frasesJSON[index].likes}`;
+      });
+
+      // Evento al pulsar (-)
+      btnMenos.addEventListener("click", () => {
+        console.log(`Se ha pulsado el botón - de la frase con el índice ${index}`);
+        if (frasesJSON[index].likes > 0) {
+          frasesJSON[index].likes--;
+          spanLikes.textContent = `Likes: ${frasesJSON[index].likes}`;
+        }
+      });
+
+      // Ensamblar elementos
+      controles.appendChild(btnMas);
+      controles.appendChild(spanLikes);
+      controles.appendChild(btnMenos);
+
+      tarjeta.appendChild(texto);
+      tarjeta.appendChild(controles);
+      contenedorFrases.appendChild(tarjeta);
+    });
+  }
+
+  renderizarFrases();
+});
+
+
+
+----------------------------------------------css---------------------------------------------------
+
+
+
+/* Estilos generales de las secciones del examen */
+.seccion-examen {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+.seccion-examen h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ==========================================
+   ESTILOS EJERCICIO 1
+   ========================================== */
+.contenedor-ej1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.circulo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #cccccc; /* Color inicial neutro */
+  border: 3px solid #333;
+  transition: background-color 0.3s ease;
+}
+
+.mensaje-color {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #222;
+  min-height: 1.5em;
+  margin: 0;
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-verde {
+  background-color: #28a745;
+}
+
+.btn-rojo {
+  background-color: #dc3545;
+}
+
+.btn-azul {
+  background-color: #007bff;
+}
+
+/* ==========================================
+   ESTILOS EJERCICIO 2
+   ========================================== */
+.contenedor-frases {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tarjeta-frase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  gap: 15px;
+}
+
+.texto-frase {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+  flex: 1;
+}
+
+.controles-likes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contador-likes {
+  font-weight: bold;
+  min-width: 75px;
+  text-align: center;
+  color: #444;
+}
+
+.btn-like {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-sumar {
+  background-color: #28a745;
+}
+
+.btn-restar {
+  background-color: #dc3545;
+}
+
+
+
+---------------------------------------------examen222-------------------------------------------------------
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen LND - Entrega 2</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Mi Proyecto LND</h1>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         EJERCICIO 1: Justo debajo del header
+         ========================================== -->
+    <section id="ejercicio-1" class="seccion-examen seccion-ej1 estado-blanco">
+      <h2>Ejercicio 1</h2>
+
+      <div class="contenedor-ej1">
+        <div id="caja-color" class="caja-color"></div>
+        <button type="button" id="btn-cambiar" class="btn-cambiar">Cambiar</button>
+      </div>
+    </section>
+
+    <!-- Aquí iría el contenido previo de tu proyecto si lo hubiera -->
+
+    <!-- ==========================================
+         EJERCICIO 2: Justo antes del footer
+         ========================================== -->
+    <section id="ejercicio-2" class="seccion-examen">
+      <h2>Ejercicio 2</h2>
+
+      <form id="form-equipos" class="form-equipos" novalidate>
+        <div class="campo-form">
+          <label for="input-equipo">Equipo:</label>
+          <input type="text" id="input-equipo" placeholder="Ej. UD Las Palmas">
+        </div>
+
+        <div class="campo-form">
+          <label for="input-puntos">Puntos:</label>
+          <input type="number" id="input-puntos" placeholder="Ej. 42">
+        </div>
+
+        <button type="submit" id="btn-anadir" class="btn-anadir">Añadir Equipo</button>
+      </form>
+
+      <div id="listado-equipos" class="listado-equipos">
+        <!-- El listado desde el JSON se renderiza aquí -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Examen LND</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+
+---------------------------------------------js------------------------------------------------------------
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // LÓGICA EJERCICIO 1
+  // ==========================================
+  const seccionEj1 = document.getElementById("ejercicio-1");
+  const btnCambiar = document.getElementById("btn-cambiar");
+  let esVerde = false;
+
+  btnCambiar.addEventListener("click", () => {
+    esVerde = !esVerde;
+
+    if (esVerde) {
+      seccionEj1.classList.remove("estado-blanco");
+      seccionEj1.classList.add("estado-verde");
+      console.log("Se ha pulsado el botón cambiar: sección verde y caja blanca");
+    } else {
+      seccionEj1.classList.remove("estado-verde");
+      seccionEj1.classList.add("estado-blanco");
+      console.log("Se ha pulsado el botón cambiar: sección blanca y caja verde");
+    }
+  });
+
+  // ==========================================
+  // LÓGICA EJERCICIO 2
+  // ==========================================
+  const equiposJSON = [
+    { team: "Real Madrid", points: 78 },
+    { team: "FC Barcelona", points: 73 },
+    { team: "UD Las Palmas", points: 45 },
+    { team: "CD Tenerife", points: 40 }
+  ];
+
+  const formEquipos = document.getElementById("form-equipos");
+  const inputEquipo = document.getElementById("input-equipo");
+  const inputPuntos = document.getElementById("input-puntos");
+  const listadoEquipos = document.getElementById("listado-equipos");
+
+  function mostrarListadoEquipos() {
+    listadoEquipos.innerHTML = "";
+
+    equiposJSON.forEach((item) => {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta-equipo";
+
+      const spanTeam = document.createElement("span");
+      spanTeam.className = "nombre-equipo";
+      spanTeam.textContent = item.team;
+
+      const spanPoints = document.createElement("span");
+      spanPoints.className = "puntos-equipo";
+      spanPoints.textContent = `${item.points} pts`;
+
+      tarjeta.appendChild(spanTeam);
+      tarjeta.appendChild(spanPoints);
+      listadoEquipos.appendChild(tarjeta);
+    });
+  }
+
+  formEquipos.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const team = inputEquipo.value.trim();
+    const pointsValue = inputPuntos.value.trim();
+
+    // Validar que ni el equipo ni los puntos estén vacíos
+    if (team === "" || pointsValue === "") {
+      console.log("Faltan datos");
+      return;
+    }
+
+    const points = Number(pointsValue);
+
+    // Añadir al array JSON
+    equiposJSON.push({ team, points });
+
+    // Mensaje de éxito en consola
+    console.log(`Se ha añadido el equipo ${team} con ${points} puntos`);
+
+    // Volver a pintar todo el listado actualizado
+    mostrarListadoEquipos();
+
+    // Limpiar formulario
+    formEquipos.reset();
+  });
+
+  // Renderizado inicial
+  mostrarListadoEquipos();
+});
+
+
+
+
+
+---------------------------------------------------------------------------css-------------------------------------------------------------------
+
+
+
+
+/* Estilos generales de secciones */
+.seccion-examen {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.seccion-examen h2 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   ESTILOS EJERCICIO 1 (Alternancia Blanco / Verde)
+   ========================================== */
+.contenedor-ej1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.caja-color {
+  width: 140px;
+  height: 140px;
+  border-radius: 10px;
+  border: 2px solid #333;
+  transition: background-color 0.3s ease;
+}
+
+/* Estado 1: Sección blanca, caja verde */
+.seccion-ej1.estado-blanco {
+  background-color: #ffffff;
+  color: #222222;
+}
+
+.seccion-ej1.estado-blanco .caja-color {
+  background-color: #28a745;
+}
+
+/* Estado 2: Sección verde, caja blanca */
+.seccion-ej1.estado-verde {
+  background-color: #28a745;
+  color: #ffffff;
+}
+
+.seccion-ej1.estado-verde .caja-color {
+  background-color: #ffffff;
+}
+
+.btn-cambiar {
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #333333;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-cambiar:hover {
+  opacity: 0.85;
+}
+
+/* ==========================================
+   ESTILOS EJERCICIO 2 (Esquinas redondeadas)
+   ========================================== */
+.form-equipos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 18px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-form label {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.campo-form input {
+  padding: 8px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.btn-anadir {
+  padding: 9px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-anadir:hover {
+  background-color: #0056b3;
+}
+
+.listado-equipos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarjeta-equipo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nombre-equipo {
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #222;
+}
+
+.puntos-equipo {
+  padding: 5px 12px;
+  background-color: #e9ecef;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #333;
+}
